@@ -19,7 +19,7 @@ class EmbeddingManager:
             print(f"Loading embedding model : {self.model_name}")
             self.model= SentenceTransformer(self.model_name)
             print(f"Model loaded Successufully.")
-            print(f"Embedding dimention : {self.model.get_sentence_embedding_dimension()}")
+            print(f"Embedding dimention : {self.model.get_embedding_dimension()}")
         
         except Exception as e :
             print(f" Error : {e}")

@@ -1,5 +1,12 @@
 # Certifications — Mohamed AFKIR
 
+## Claude 101 — Course Completion Badge
+- **Issuer / Organization:** Claude Academy (Anthropic)
+- **Completion / Issue Date:** December 31, 2026
+- **Credential ID:** `9fd91acc1fa187fc383dc66ea04d795a`
+- **Topics:** Claude AI fundamentals, prompt engineering, and working effectively with Claude models.
+- **Verification Link:** [Verify on Claude Academy](https://academy.claude.com/verify/9fd91acc1fa187fc383dc66ea04d795a)
+
 ## Data Engineering Foundations with SQL and Python
 - **Issuer / Partner:** Authorized by Edureka and offered through Coursera
 - **Completion Date:** November 11, 2026

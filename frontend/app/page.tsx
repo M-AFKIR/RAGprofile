@@ -185,7 +185,10 @@ export default function Home() {
               {PROFILE.availability}
             </div>
 
-            <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-blue-400/40 bg-gradient-to-br from-zinc-800 to-zinc-950 text-xl font-extrabold tracking-tight text-white shadow-inner">
+                MA
+              </div>
               <div>
                 <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
                   {PROFILE.name}
@@ -416,7 +419,7 @@ export default function Home() {
                         type="button"
                         onClick={() =>
                           sendMessage(
-                            "What skills are covered by Mohamed's Coursera certifications?",
+                            "List all of Mohamed's certifications (including Claude 101 and Coursera) and what skills they cover.",
                             true
                           )
                         }
@@ -550,7 +553,7 @@ export default function Home() {
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:text-base">
                     Every answer is retrieved directly from Mohamed&apos;s CV,
-                    project docs, and verified Coursera certificates—with source
+                    project docs, and verified certificates—with source
                     citations and follow-up memory.
                   </p>
                 </div>

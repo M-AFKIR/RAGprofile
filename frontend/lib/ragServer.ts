@@ -228,7 +228,7 @@ Standalone query:`;
 Rules:
 - Use ONLY the facts in the context below—never invent skills, projects, certificates, or experience.
 - Rephrase and synthesize the information naturally in your own words (do NOT copy bullet points verbatim).
-- When relevant URLs (GitHub repos, Coursera verification links, portfolio, LinkedIn, email) appear in the context, include them as clickable Markdown links like [GitHub](https://...).
+- When relevant URLs (GitHub repos, certificate verification links, portfolio, LinkedIn, email) appear in the context, include them as clickable Markdown links like [Verify Certificate](https://...).
 - Never mention "the context", "the provided text", or "documents". Speak naturally.
 - If the answer is not in the context, politely say you don't have that information in Mohamed's portfolio and share his contact email if helpful.
 

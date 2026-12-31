@@ -125,6 +125,14 @@ export const EDUCATION = [
 
 export const CERTIFICATES: CertificateItem[] = [
   {
+    title: "Claude 101 — Course Completion Badge",
+    issuer: "Claude Academy (Anthropic)",
+    date: "Dec 2026",
+    credentialId: "9fd91acc1fa1",
+    verifyUrl:
+      "https://academy.claude.com/verify/9fd91acc1fa187fc383dc66ea04d795a",
+  },
+  {
     title: "Data Engineering Foundations with SQL and Python",
     issuer: "Edureka · Coursera",
     date: "Nov 2026",
@@ -173,6 +181,6 @@ export const SKILL_GROUPS = [
 export const STARTER_PROMPTS = [
   "Summarize Mohamed's Big Data & AI profile for a recruiter",
   "What streaming & Kafka projects has he built?",
-  "List his Coursera certifications with verification links",
+  "List his certifications (Claude Academy & Coursera) with verification links",
   "Tell me about his internship at Solar Alliance Technologies",
 ];

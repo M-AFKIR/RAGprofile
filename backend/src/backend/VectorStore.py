@@ -1,12 +1,8 @@
-import numpy as np
-from sentence_transformers import SentenceTransformer
-import chromadb
-from chromadb.config import Settings
-import uuid
-import os 
-from typing import List ,Dict, Any , Tuple
-from sklearn.metrics.pairwise import cosine_similarity
+import os
 from pathlib import Path
+from typing import Any, List
+import chromadb
+import numpy as np
 
 
 

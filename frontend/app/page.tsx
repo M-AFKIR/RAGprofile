@@ -77,8 +77,8 @@ export default function Home() {
     setInput("");
     setLoading(true);
 
-    try {
-      const res = await fetch(`${API_BASE}/chat`, {
+        try {
+      const res = await fetch(`${API_BASE}/chat/stream`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -87,29 +87,74 @@ export default function Home() {
         }),
       });
 
-      if (!res.ok) {
+      if (res.status === 429) {
+        throw new Error("RATE_LIMIT");
+      }
+      if (!res.ok || !res.body) {
         throw new Error(`API error (${res.status})`);
       }
 
-      const data: { answer: string; sources: string[] } = await res.json();
       setRagStatus((prev) =>
         prev?.online ? prev : { online: true, chunks: prev?.chunks || 27 }
       );
+
+      // Add an empty assistant message that we fill live as tokens arrive
       setMessages((prev) => [
         ...prev,
-        {
-          role: "assistant",
-          content: data.answer,
-          sources: data.sources,
-        },
+        { role: "assistant", content: "", sources: [] },
       ]);
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const event = JSON.parse(line);
+
+          if (event.type === "sources") {
+            setMessages((prev) => {
+              const updated = [...prev];
+              const last = updated[updated.length - 1];
+              if (last?.role === "assistant") {
+                updated[updated.length - 1] = { ...last, sources: event.sources };
+              }
+              return updated;
+            });
+          } else if (event.type === "token") {
+            setLoading(false); // hide bouncing dots once text starts appearing
+            setMessages((prev) => {
+              const updated = [...prev];
+              const last = updated[updated.length - 1];
+              if (last?.role === "assistant") {
+                updated[updated.length - 1] = {
+                  ...last,
+                  content: last.content + event.content,
+                };
+              }
+              return updated;
+            });
+          }
+        }
+      }
     } catch (err) {
-      setRagStatus({ online: false, chunks: 0 });
+      const isRateLimit = err instanceof Error && err.message === "RATE_LIMIT";
+      if (!isRateLimit) setRagStatus({ online: false, chunks: 0 });
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: `Could not reach the RAG API at \`${API_BASE}\`. Make sure FastAPI is running (\`uv run uvicorn backend.api:app --reload\`).`,
+          content: isRateLimit
+            ? "You've reached the rate limit (10 messages/minute). Please wait a moment and try again."
+            : `Could not reach the RAG API at \`${API_BASE}\`. Make sure FastAPI is running (\`uv run uvicorn backend.api:app --reload\`).`,
         },
       ]);
       console.error(err);
@@ -526,7 +571,9 @@ export default function Home() {
                 </div>
               </div>
             ) : (
-              messages.map((msg, idx) => (
+              messages
+                .filter((msg) => msg.role === "user" || msg.content.length > 0)
+                .map((msg, idx) => (
                 <div
                   key={idx}
                   className={`flex flex-col ${

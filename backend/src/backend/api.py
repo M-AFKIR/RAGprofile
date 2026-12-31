@@ -13,6 +13,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from typing import Literal
 
 from backend.embedding import EmbeddingManager
+from backend.filesloader import process_all_files, split_documents
 from backend.RAGRetriever import RAGRetriever
 from backend.VectorStore import VectorStore
 from backend.rag import rag_simple, rag_stream
@@ -29,6 +30,15 @@ async def lifespan(app: FastAPI):
 
     embedding_manager = EmbeddingManager()
     vector_store = VectorStore()
+    if vector_store.collection.count() == 0:
+        print("Empty vector store detected — building index from src/data/...")
+        data_dir = Path(__file__).resolve().parents[1] / "data"
+        docs = process_all_files(data_dir)
+        chunks = split_documents(docs)
+        embeddings = embedding_manager.generate_embeddings(
+            [c.page_content for c in chunks]
+        )
+        vector_store.add_documents(chunks, embeddings)
 
     app.state.vector_store = vector_store
     app.state.retriever = RAGRetriever(vector_store, embedding_manager)

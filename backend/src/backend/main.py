@@ -28,6 +28,7 @@ def build_index(embedding_manager: EmbeddingManager, vector_store: VectorStore) 
     chunks = split_documents(docs)
     texts = [chunk.page_content for chunk in chunks]
     embeddings = embedding_manager.generate_embeddings(texts)
+    vector_store.clear()
     vector_store.add_documents(chunks, embeddings)
 
 
@@ -50,8 +51,10 @@ def main() -> None:
         if query.lower() in {"exit", "quit", "q"}:
             break
 
-        answer = rag_simple(query, rag_retriever, llm, top_k=6)
-        print(f"\nAI: {answer}\n")
+        result = rag_simple(query, rag_retriever, llm, top_k=8)
+        print(f"\nAI: {result['answer']}")
+        if result["sources"]:
+            print(f"Sources: {', '.join(result['sources'])}\n")
 
 
 if __name__ == "__main__":

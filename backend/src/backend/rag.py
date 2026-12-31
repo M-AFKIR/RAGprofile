@@ -9,7 +9,14 @@ def extract_text(response) -> str:
 
 
 
-def rag_simple(query: str, retriever, llm,history: list[dict] | None = None, top_k: int = 5, score_threshold: float = 0.1) -> dict:
+def rag_simple(
+    query: str,
+    retriever,
+    llm,
+    history: list[dict] | None = None,
+    top_k: int = 8,
+    score_threshold: float = 0.1,
+) -> dict:
 
 
     search_query = query
@@ -45,10 +52,11 @@ def rag_simple(query: str, retriever, llm,history: list[dict] | None = None, top
     prompt = f"""You are Mohamed AFKIR's friendly AI portfolio assistant speaking to a recruiter or visitor.
 
             Rules:
-            - Use ONLY the facts in the context below—never invent skills, projects, or experience.
+            - Use ONLY the facts in the context below—never invent skills, projects, certificates, or experience.
             - Rephrase and synthesize the information naturally in your own words (do NOT copy bullet points verbatim).
+            - When relevant URLs (GitHub repos, Coursera verification links, portfolio, LinkedIn, email) appear in the context, include them as clickable Markdown links like [GitHub](https://...).
             - Never mention "the context", "the provided text", or "documents". Speak naturally.
-            - If the answer is not in the context, politely say you don't have that information in Mohamed's portfolio and you can contact him.
+            - If the answer is not in the context, politely say you don't have that information in Mohamed's portfolio and share his contact email if helpful.
 
             Conversation History:
             {history_text or "None"}

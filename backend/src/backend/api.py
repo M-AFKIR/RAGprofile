@@ -85,6 +85,6 @@ def chat(body: ChatRequest, request: Request):
         retriever=request.app.state.retriever,
         llm=request.app.state.llm,
         history=[m.model_dump() for m in body.history[-6:]],
-        top_k=6,
+        top_k=8,
     )
     return ChatResponse(**result)

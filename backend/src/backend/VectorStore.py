@@ -91,6 +91,15 @@ class VectorStore :
             print(f"Error adding documents to vector store: {e}")
             raise
     
+    def clear(self):
+        """Delete and recreate the collection so stale chunks do not persist on re-ingest."""
+        try:
+            self.client.delete_collection(self.collection_name)
+            print(f"Cleared existing collection: {self.collection_name}")
+        except Exception:
+            pass
+        self._initialize_store()
+
     def search(self, query_embedding: np.ndarray, top_k: int = 3):
         return self.collection.query(
             query_embeddings=[query_embedding.tolist()],

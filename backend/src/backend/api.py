@@ -123,7 +123,7 @@ class ChatResponse(BaseModel):
 
 
 
-@app.get("/")
+@app.get("/api")
 def root():
     return {"message": "Portfolio RAG API is running. Visit /docs to test."}
 

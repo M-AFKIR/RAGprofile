@@ -22,14 +22,11 @@ llm = ChatGoogleGenerativeAI(
     )
 
 
+from backend.ingest import build_and_export_index
+
+
 def build_index(embedding_manager: EmbeddingManager, vector_store: VectorStore) -> None:
-    DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-    docs = process_all_files(DATA_DIR)
-    chunks = split_documents(docs)
-    texts = [chunk.page_content for chunk in chunks]
-    embeddings = embedding_manager.generate_embeddings(texts)
-    vector_store.clear()
-    vector_store.add_documents(chunks, embeddings)
+    build_and_export_index(embedding_manager, vector_store)
 
 
 def main() -> None:

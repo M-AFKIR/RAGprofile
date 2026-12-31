@@ -21,8 +21,7 @@ type Message = {
 type TabKey = "projects" | "experience" | "certs_skills";
 
 const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
-  "http://127.0.0.1:8000";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "/api";
 
 function formatSourceLabel(src: string): string {
   const base = src.split("/").pop() || src;
@@ -154,7 +153,7 @@ export default function Home() {
           role: "assistant",
           content: isRateLimit
             ? "You've reached the rate limit (10 messages/minute). Please wait a moment and try again."
-            : `Could not reach the RAG API at \`${API_BASE}\`. Make sure FastAPI is running (\`uv run uvicorn backend.api:app --reload\`).`,
+            : "Could not reach the RAG API. Please check your GEMINI_API_KEY configuration and try again.",
         },
       ]);
       console.error(err);
@@ -524,7 +523,7 @@ export default function Home() {
                     ? "Checking RAG backend..."
                     : ragStatus.online
                       ? `Grounded on CV & Certificates · ${ragStatus.chunks} indexed chunks`
-                      : "Backend offline (start FastAPI on :8000)"}
+                      : "RAG API offline"}
                 </button>
               </div>
             </div>
